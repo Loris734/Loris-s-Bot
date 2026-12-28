@@ -1,0 +1,29 @@
+name: Daily Auto Commit
+
+on:
+  schedule:
+    # Tourne tous les jours à 12h00 UTC
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Permet de le lancer manuellement pour tester
+
+permissions:
+  contents: write
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update log file
+        run: |
+          echo "Update: $(date -u)" >> log.txt
+
+      - name: Commit and push changes
+        run: |
+          git config --local user.email "lolojall1220@gmail.com"
+          git config --local user.name "Loris734"
+          git add log.txt
+          git commit -m "Auto update $(date -u +%Y-%m-%d)"
+          git push
